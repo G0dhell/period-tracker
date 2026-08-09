@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siklus — Pelacak Menstruasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ===== AUTH VIEW ===== -->
+  <section id="auth-view" class="auth-view hidden">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <span class="auth-brand-mark">◐</span>
+        <h1>Siklus</h1>
+        <p class="auth-tag">Pahami ritme tubuhmu.</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Masuk</button>
+        <button class="auth-tab" data-tab="register">Daftar</button>
+      </div>
+
+      <form id="login-form" class="auth-form">
+        <label>Username
+          <input type="text" name="username" required autocomplete="username">
+        </label>
+        <label>Password
+          <input type="password" name="password" required autocomplete="current-password">
+        </label>
+        <button type="submit" class="btn-primary">Masuk</button>
+      </form>
+
+      <form id="register-form" class="auth-form hidden">
+        <label>Username
+          <input type="text" name="username" required autocomplete="username">
+        </label>
+        <label>Password <span class="hint">(minimal 6 karakter)</span>
+          <input type="password" name="password" required autocomplete="new-password">
+        </label>
+        <button type="submit" class="btn-primary">Buat Akun</button>
+      </form>
+
+      <p id="auth-error" class="auth-error hidden"></p>
+    </div>
+  </section>
+
+  <!-- ===== DASHBOARD VIEW ===== -->
+  <section id="dashboard-view" class="dashboard-view hidden">
+
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="auth-brand-mark small">◐</span>
+        <span>Siklus</span>
+      </div>
+      <div class="topbar-user">
+        <span id="username-display"></span>
+        <button id="logout-btn" class="btn-ghost">Keluar</button>
+      </div>
+    </header>
+
+    <main class="dashboard-grid">
+
+      <!-- Ring & prediksi -->
+      <div class="panel ring-panel">
+        <div class="ring-wrap">
+          <svg id="cycle-ring" viewBox="0 0 220 220">
+            <circle class="ring-track" cx="110" cy="110" r="95"></circle>
+            <circle id="ring-progress" class="ring-progress" cx="110" cy="110" r="95"></circle>
+          </svg>
+          <div class="ring-center">
+            <span id="ring-day" class="ring-day">—</span>
+            <span class="ring-label">hari siklus</span>
+          </div>
+        </div>
+        <div id="predict-summary" class="predict-summary">
+          <p class="muted">Catat siklus pertamamu untuk mulai melihat prediksi.</p>
+        </div>
+      </div>
+
+      <!-- Form tambah catatan -->
+      <div class="panel form-panel">
+        <h2>Catat Menstruasi</h2>
+        <form id="cycle-form">
+          <label>Tanggal mulai
+            <input type="date" name="start_date" required>
+          </label>
+          <label>Tanggal selesai <span class="hint">(opsional)</span>
+            <input type="date" name="end_date">
+          </label>
+          <label>Catatan <span class="hint">(opsional)</span>
+            <textarea name="notes" rows="2" placeholder="Contoh: kram ringan, mood berubah..."></textarea>
+          </label>
+          <button type="submit" class="btn-primary">Simpan Catatan</button>
+        </form>
+        <p id="form-error" class="auth-error hidden"></p>
+      </div>
+
+      <!-- Info kesuburan -->
+      <div class="panel info-panel">
+        <h2>Perkiraan Bulan Ini</h2>
+        <div id="fertility-info" class="fertility-info">
+          <p class="muted">Belum ada data yang cukup.</p>
+        </div>
+      </div>
+
+      <!-- Riwayat -->
+      <div class="panel history-panel">
+        <h2>Riwayat</h2>
+        <div id="history-list" class="history-list">
+          <p class="muted">Belum ada riwayat.</p>
+        </div>
+      </div>
+
+    </main>
+
+    <footer class="app-footer">
+      <p>Prediksi bersifat perkiraan berdasarkan rata-rata siklus sebelumnya, bukan diagnosis medis. Konsultasikan ke tenaga kesehatan untuk hal yang bersifat klinis.</p>
+    </footer>
+
+  </section>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
